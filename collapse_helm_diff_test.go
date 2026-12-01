@@ -28,7 +28,7 @@ func echoLines(input *bufio.Scanner, output io.Writer) {
 func loadTestFiles(inputFilePath, expectFilePath string) (*bufio.Scanner, strings.Builder) {
 	// input (we d not close it explicitly)
 	inputFile := openFile(inputFilePath)
-	input := bufio.NewScanner(inputFile)
+	input := newLineScanner(inputFile)
 
 	// expected output
 	expectFile := openFile(expectFilePath)

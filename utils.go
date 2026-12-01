@@ -1,13 +1,21 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"io"
 )
 
 const (
+	MAX_LINE_SIZE         = 64 * 1024 * 1024
 	COLLAPSED_SECTION_END = `\e[0Ksection_end:1664723888:section\r\e[0K`
 )
+
+func newLineScanner(r io.Reader) *bufio.Scanner {
+	scanner := bufio.NewScanner(r)
+	scanner.Buffer(make([]byte, 0, bufio.MaxScanTokenSize), MAX_LINE_SIZE)
+	return scanner
+}
 
 func panicOnError(e error) {
 	if e != nil {
