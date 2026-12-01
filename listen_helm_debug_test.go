@@ -28,3 +28,17 @@ func TestListenHelmDebug(t *testing.T) {
 		})
 	}
 }
+
+func TestListenHelmDebugLongManifestLine(t *testing.T) {
+	crd := `{"apiVersion":"apiextensions.k8s.io/v1","kind":"CustomResourceDefinition","spec":{"description":"` + strings.Repeat("x", 2*1024*1024) + `"}}`
+	in := "helm:vaGzI> upgrade.go:150: [debug] performing update for release\n---\n" + crd + "\nhelm:vaGzI> client.go:128: [debug] creating 1 resource(s)\n"
+
+	var output strings.Builder
+	listenHelmDebug(newLineScanner(strings.NewReader(in)), &output, []string{"--drop-helm-manifests"})
+
+	expect := "\x1b[0;33mcicdbox: Helm debug logs and filtered non-debug output will be displayed...\x1b[0m\n" +
+		"performing update for release\ncreating 1 resource(s)\n"
+	if output.String() != expect {
+		t.Fatalf("unexpected output of %d bytes: %.200q", output.Len(), output.String())
+	}
+}

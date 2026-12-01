@@ -46,7 +46,7 @@ func isManifestLine(line string) bool {
 	if trimmed == "" {
 		return true
 	}
-	if strings.HasPrefix(trimmed, "#") || strings.HasPrefix(trimmed, "---") {
+	if strings.HasPrefix(trimmed, "#") || strings.HasPrefix(trimmed, "---") || strings.HasPrefix(trimmed, "{") {
 		return true
 	}
 	if strings.HasPrefix(lineNoPrefix, " ") || strings.HasPrefix(lineNoPrefix, "\t") {
@@ -117,7 +117,7 @@ func listenHelmDebug(input *bufio.Scanner, output io.Writer, args []string) {
 
 func ListenHelmDebug(args []string) {
 	// read stdin
-	input := bufio.NewScanner(os.Stdin)
+	input := newLineScanner(os.Stdin)
 	// write to stdout
 	output := os.Stdout
 	listenHelmDebug(input, output, args)

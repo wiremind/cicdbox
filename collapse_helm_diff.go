@@ -186,7 +186,7 @@ func collapseHelmDiff(input *bufio.Scanner, output io.Writer, args []string) {
 
 func CollapseHelmDiff(args []string) {
 	// read stdin
-	input := bufio.NewScanner(os.Stdin)
+	input := newLineScanner(os.Stdin)
 	// write to stdout
 	output := os.Stdout
 	collapseHelmDiff(input, output, args)
